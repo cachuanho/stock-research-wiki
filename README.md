@@ -1,6 +1,6 @@
-# 台股與產業研究 LLM Wiki
+# 財經研究與學習 LLM Wiki
 
-參考 Andrej Karpathy 的 LLM Wiki 模式建立的台股研究知識庫。使用者負責提供資料與提問，AI 依照 `AGENTS.md` 的規則，把每份新資料整合進互相連結的 wiki 頁面，並維護目錄與更新紀錄。
+參考 Andrej Karpathy 的 LLM Wiki 模式建立的知識庫，收錄台股研究、財務報告、金融制度專題與課程教材。使用者負責提供資料與提問，AI 依照 `AGENTS.md` 的規則，把每份新資料整合進互相連結的 wiki 頁面，並維護目錄與更新紀錄。
 
 - 規則檔：[AGENTS.md](AGENTS.md)
 - 網站：https://cachuanho.github.io/stock-research-wiki/
@@ -9,7 +9,7 @@
 
 | 功能 | 怎麼用 |
 |---|---|
-| 新增研究資料 | 對 AI 說：「請先讀 AGENTS.md，然後 ingest 這份資料：（貼上內容）」 |
+| 新增資料 | 對 AI 說：「請先讀 AGENTS.md，然後 ingest 這份資料」，可以是新聞、財報、PDF 報告或上課講義 |
 | 補上市場數據 | 對 AI 說：「更新 2330 的數據」，或自己執行 `python scripts/fetch_twse.py 2330` |
 | 自動檢查 | `python scripts/lint_wiki.py`；推送到 GitHub 時也會自動執行 |
 | 發布到網站 | `python scripts/publish.py "ingest: 說明"`，約 1 分鐘後網站更新 |

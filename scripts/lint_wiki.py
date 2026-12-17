@@ -26,7 +26,8 @@ from urllib.parse import unquote
 ROOT = Path(__file__).resolve().parent.parent
 WIKI = ROOT / "wiki"
 
-TYPES = {"source", "company", "industry", "concept", "analysis", "overview", "index", "log"}
+TYPES = {"source", "company", "industry", "topic", "course", "entity", "concept", "analysis", "overview", "index", "log"}
+SOURCE_TYPES = {"新聞", "研究報告", "財務報告", "課程教材", "課堂報告", "市場數據", "研究筆記"}
 STANCES = {"偏多", "中性", "偏空"}
 REQUIRED = ["title", "type", "created", "updated"]
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
@@ -37,6 +38,9 @@ SECTIONS = {
     "company": ["一句話結論", "基本面與產業催化劑", "技術面與籌碼觀察", "風險提示",
                 "後續追蹤清單", "矛盾與待查", "相關頁面", "來源"],
     "industry": ["產業概況", "關鍵趨勢", "相關個股", "矛盾與待查", "來源"],
+    "topic": ["主題概述", "重點整理", "與台灣的關聯", "矛盾與待查", "相關頁面", "來源"],
+    "course": ["課程資訊", "單元與教材", "核心概念", "待補充與疑問", "來源"],
+    "entity": ["基本資料", "重點事實", "相關頁面", "來源"],
     "concept": ["定義", "在本 wiki 中的意義", "相關頁面", "來源"],
     "source": ["資料基本資訊", "重點摘要", "影響的 wiki 頁面"],
     "analysis": ["問題", "結論", "分析過程", "引用頁面"],
@@ -103,6 +107,8 @@ def main():
             if ptype in ("company", "industry"):
                 if meta.get("stance") not in STANCES:
                     errors.append(f"{name}：stance 只能是 偏多 / 中性 / 偏空")
+            if ptype == "source" and meta.get("source_type") not in SOURCE_TYPES:
+                errors.append(f"{name}：source_type 只能是 {' / '.join(sorted(SOURCE_TYPES))}")
             if "tags" in meta and not re.match(r"^\[.*\]$", meta["tags"]):
                 errors.append(f"{name}：tags 要用 [標籤一, 標籤二] 格式")
             for section in SECTIONS.get(ptype, []):

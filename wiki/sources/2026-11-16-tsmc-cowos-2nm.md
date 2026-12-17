@@ -1,6 +1,7 @@
 ---
 title: 來源摘要：台積電 CoWoS 與 2 奈米進度
 type: source
+source_type: 研究筆記
 tags: [半導體, AI供應鏈]
 created: 2026-11-16
 updated: 2026-11-16

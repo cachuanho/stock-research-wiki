@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>台股與產業研究 LLM Wiki</title>
+<title>財經研究與學習 LLM Wiki</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
@@ -98,7 +98,7 @@
 <body>
 <header class="topbar">
   <div class="topbar-inner">
-    <a class="brand" href="#/wiki/index.md">台股與產業研究 LLM Wiki</a>
+    <a class="brand" href="#/wiki/index.md">財經研究與學習 LLM Wiki</a>
     <nav class="topnav" aria-label="主要頁面">
       <a href="#/wiki/index.md">總目錄</a>
       <a href="#/wiki/overview.md">總覽</a>
@@ -106,7 +106,7 @@
       <a href="#/AGENTS.md">規則 AGENTS.md</a>
     </nav>
     <form class="search" role="search" id="search-form">
-      <input type="search" id="search-input" placeholder="搜尋 wiki，例如 CoWoS" aria-label="搜尋 wiki">
+      <input type="search" id="search-input" placeholder="搜尋 wiki" aria-label="搜尋 wiki">
     </form>
   </div>
 </header>
@@ -119,7 +119,7 @@
 <footer>本站為個人研究筆記，不構成任何投資建議。內容由 AI 依 AGENTS.md 規則維護。</footer>
 <script>
 const HOME = 'wiki/index.md';
-const TYPE_LABEL = {source:'來源摘要', company:'個股', industry:'產業', concept:'概念',
+const TYPE_LABEL = {source:'來源摘要', company:'個股', industry:'產業', topic:'主題', course:'課程', entity:'機構與人物', concept:'概念',
   analysis:'分析', overview:'總覽', index:'目錄', log:'更新紀錄'};
 const STANCE_CLASS = {'偏多':'up', '偏空':'down', '中性':''};
 function parseFrontmatter(text){
@@ -153,6 +153,7 @@ function renderHead(meta){
   const dates = [];
   if(meta.created) dates.push('建立 ' + escapeHtml(meta.created));
   if(meta.updated) dates.push('更新 ' + escapeHtml(meta.updated));
+  if(meta.source_type) chips.push(`<span class="chip type">${escapeHtml(meta.source_type)}</span>`);
   if(meta.sources) dates.push('引用來源 ' + escapeHtml(meta.sources) + ' 份');
   head.innerHTML = `<h1>${escapeHtml(meta.title)}</h1>` +
     (chips.length ? `<div class="chips">${chips.join('')}</div>` : '') +
@@ -197,7 +198,7 @@ async function load(){
     renderMarket(path, meta);
     content.innerHTML = marked.parse(body);
     decorate(content, path);
-    document.title = (meta.title || path) + '｜台股與產業研究 LLM Wiki';
+    document.title = (meta.title || path) + '｜財經研究與學習 LLM Wiki';
     if(anchor){ const el = document.getElementById(anchor); if(el) el.scrollIntoView(); }
     else window.scrollTo(0, 0);
   }catch(e){
@@ -301,7 +302,7 @@ async function renderSearch(q){
     return {p, score, snippet};
   }).filter(Boolean).sort((a, b) => b.score - a.score);
   head.innerHTML += `<div class="dates">找到 ${hits.length} 個頁面</div>`;
-  document.title = `搜尋：${q}｜台股與產業研究 LLM Wiki`;
+  document.title = `搜尋：${q}｜財經研究與學習 LLM Wiki`;
   content.innerHTML = hits.length ? `<ul class="results">${hits.map(({p, snippet}) => `
     <li><a href="#/${p.path}">${highlight(p.title, terms)}</a>
       ${TYPE_LABEL[p.type] ? `<span class="chip type">${TYPE_LABEL[p.type]}</span>` : ''}
