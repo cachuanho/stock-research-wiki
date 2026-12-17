@@ -1,0 +1,57 @@
+{
+  "code": "2330",
+  "name": "台積電",
+  "as_of": "2026-12-16",
+  "fetched": "2026-12-16",
+  "price": {
+    "close": 2020.0,
+    "change": 20.0,
+    "ma20": 2143.0,
+    "ma60": 2316.08,
+    "high_60d": 2590.0,
+    "high_60d_date": "2026-10-06"
+  },
+  "indicators": {
+    "k": 12.76,
+    "d": 19.29,
+    "macd_dif": -65.32,
+    "macd_signal": -50.36,
+    "macd_hist": -14.96
+  },
+  "foreign": {
+    "days": 5,
+    "net_lots": -22623,
+    "daily": [
+      {
+        "date": "2026-12-10",
+        "net_lots": -4967
+      },
+      {
+        "date": "2026-12-11",
+        "net_lots": -7111
+      },
+      {
+        "date": "2026-12-14",
+        "net_lots": 2186
+      },
+      {
+        "date": "2026-12-15",
+        "net_lots": -9502
+      },
+      {
+        "date": "2026-12-16",
+        "net_lots": -3230
+      }
+    ]
+  },
+  "revenue": {
+    "month": "2026-11",
+    "name": "台積電",
+    "revenue_thousand": 561906541.0,
+    "mom_pct": -4.26,
+    "yoy_pct": 63.53,
+    "ytd_yoy_pct": 45.29,
+    "note": "因先進製程產品需求增加所致。"
+  },
+  "raw_file": "raw/2026-12-16-twse-2330.md"
+}
